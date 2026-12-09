@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#06111d">
+  <meta name="description" content="Природа Черноголовки: леса, озёра, река, рыбалка, растения и природные территории Подмосковья.">
+  <title>Природа Черноголовки — леса, вода и жизнь</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;500;600;700;800&family=Cormorant+Garamond:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <style>
+    :root{--nature-line:rgba(157,202,220,.16);--nature-card:rgba(10,26,43,.78)}
+    html{scroll-padding-top:110px}
+    body.nature-page{background:radial-gradient(ellipse at 12% 0%,rgba(45,226,196,.08),transparent 34rem),radial-gradient(ellipse at 90% 30%,rgba(58,160,255,.07),transparent 38rem),#06111d}
+    .nature-hero{height:min(900px,100svh);min-height:690px;position:relative;display:flex;align-items:flex-end;overflow:hidden;isolation:isolate;padding:160px max(6vw,calc((100vw - 1180px)/2)) 90px;background:#102b38}
+    .nature-hero::before{content:"";position:absolute;inset:0;z-index:-2;background:linear-gradient(90deg,rgba(3,13,22,.86),rgba(3,13,22,.37) 62%,rgba(3,13,22,.12)),linear-gradient(0deg,#06111d 0%,transparent 65%),url("images/nature/forest-lake.JFIF") center 48%/cover;transform:scale(1.02);animation:natureZoom 18s ease-out both}
+    .nature-hero::after{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(ellipse at 76% 32%,rgba(45,226,196,.11),transparent 42%);pointer-events:none}
+    @keyframes natureZoom{from{transform:scale(1.09)}to{transform:scale(1.02)}}
+    .nature-hero-content{max-width:900px}
+    .nature-hero h1{font:500 clamp(62px,9vw,118px)/.9 var(--font-title,'Cormorant Garamond',serif);letter-spacing:-.045em;margin:24px 0;color:#f1f8fb}
+    .nature-hero h1 em{color:var(--teal);font-weight:500}
+    .nature-hero p{max-width:640px;color:#d4e4eb;font-size:clamp(14px,1.5vw,18px);line-height:1.9;margin:0 0 30px}
+    .nature-hero-meta{position:absolute;right:4%;bottom:52px;color:rgba(216,236,247,.58);font-size:9px;letter-spacing:.2em;writing-mode:vertical-rl}
+    .nature-wrap{width:min(1160px,calc(100% - 48px));margin:0 auto}
+    .nature-intro{display:grid;grid-template-columns:1.1fr .9fr;gap:50px;align-items:center;padding:80px 0 86px;border-bottom:1px solid var(--nature-line)}
+    .nature-kicker{display:block;color:var(--teal);font-size:9px;font-weight:800;letter-spacing:.2em;text-transform:uppercase;margin-bottom:15px}
+    .nature-intro h2,.nature-section-heading h2{font:500 clamp(42px,5.2vw,68px)/.98 var(--font-title,'Cormorant Garamond',serif);letter-spacing:-.025em;margin:0;color:var(--text)}
+    .nature-intro h2 em,.nature-section-heading h2 em{color:var(--teal);font-weight:500}
+    .nature-intro-copy p{color:var(--muted);font-size:13px;line-height:2;margin:0 0 14px}
+    .nature-stats{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+    .nature-stat{min-height:128px;padding:22px;border:1px solid var(--nature-line);background:linear-gradient(145deg,rgba(13,34,53,.9),rgba(8,24,39,.85));border-radius:10px}
+    .nature-stat strong{display:block;color:var(--teal);font:500 38px/1 var(--font-title,'Cormorant Garamond',serif)}
+    .nature-stat span{display:block;color:var(--muted);font-size:10px;line-height:1.65;margin-top:10px}
+    .nature-section-block{padding:105px 0;scroll-margin-top:90px}
+    .nature-section-block.alt{background:linear-gradient(180deg,rgba(8,24,39,.86),rgba(6,17,29,.45));border-top:1px solid rgba(157,202,220,.08);border-bottom:1px solid rgba(157,202,220,.08)}
+    .nature-section-heading{display:flex;justify-content:space-between;align-items:flex-end;gap:35px;margin-bottom:42px}
+    .nature-section-heading p{max-width:420px;color:var(--muted);font-size:12px;line-height:1.9;margin:0}
+    .nature-feature{display:grid;grid-template-columns:1.02fr .98fr;gap:48px;align-items:center}
+    .nature-feature.reverse{grid-template-columns:.98fr 1.02fr}
+    .nature-feature.reverse .nature-photo{order:2}
+    .nature-photo{position:relative;min-height:410px;border:1px solid var(--nature-line);border-radius:12px;overflow:hidden;background:radial-gradient(ellipse at 25% 35%,rgba(45,226,196,.22),transparent 35%),linear-gradient(145deg,#173e46,#0a1e2d 62%,#122f38)}
+    .nature-photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .7s ease,opacity .3s}
+    .nature-photo:hover img{transform:scale(1.035)}
+    .nature-photo::after{content:"";position:absolute;inset:55% 0 0;background:linear-gradient(0deg,rgba(3,13,22,.68),transparent);pointer-events:none}
+    .photo-caption{position:absolute;z-index:1;left:20px;bottom:18px;color:#e5f4f5;font-size:9px;font-weight:700;letter-spacing:.12em;text-transform:uppercase}
+    .photo-index{position:absolute;z-index:1;right:18px;top:17px;color:rgba(235,249,250,.8);font:500 26px var(--font-title,'Cormorant Garamond',serif)}
+    .nature-copy h3{font:500 clamp(30px,3.2vw,43px)/1.08 var(--font-title,'Cormorant Garamond',serif);margin:0 0 18px;color:var(--text)}
+    .nature-copy h3 em{color:var(--teal)}
+    .nature-copy p{color:#afc3d1;font-size:13px;line-height:2;margin:0 0 16px}
+    .nature-copy strong{color:#e2f0f5}
+    .nature-note{margin-top:22px;padding:17px 19px;border-left:2px solid var(--teal);background:rgba(45,226,196,.055);color:#b8ced8;font-size:11px;line-height:1.85}
+    .water-cards{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:36px}
+    .water-card{padding:22px;border:1px solid var(--nature-line);border-radius:10px;background:var(--nature-card)}
+    .water-card span{color:var(--teal);font-size:9px;font-weight:800;letter-spacing:.16em}
+    .water-card h3{font:500 25px/1.1 var(--font-title,'Cormorant Garamond',serif);margin:12px 0 8px}
+    .water-card p{color:var(--muted);font-size:11px;line-height:1.8;margin:0}
+    .fishing-panel{display:grid;grid-template-columns:.9fr 1.1fr;gap:38px;align-items:center;margin-top:42px;padding:clamp(24px,4vw,42px);border:1px solid rgba(45,226,196,.2);border-radius:14px;background:linear-gradient(115deg,rgba(13,42,55,.92),rgba(8,24,39,.94))}
+    .fishing-panel h3{font:500 clamp(34px,4vw,49px)/1 var(--font-title,'Cormorant Garamond',serif);margin:8px 0 15px}
+    .fishing-panel p,.fishing-panel li{color:#b5c9d4;font-size:12px;line-height:1.9}
+    .fishing-panel ul{padding-left:18px;margin:12px 0 0}
+    .fishing-mark{height:220px;display:grid;place-items:center;position:relative;border:1px solid rgba(45,226,196,.16);border-radius:12px;background:radial-gradient(ellipse at 50% 65%,rgba(58,160,255,.18),transparent 48%),linear-gradient(160deg,rgba(45,226,196,.08),rgba(6,17,29,.4));overflow:hidden}
+    .fishing-mark svg{width:min(220px,70%);height:auto;opacity:.85}
+    .plant-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+    .plant-card{overflow:hidden;border:1px solid var(--nature-line);border-radius:10px;background:var(--nature-card)}
+    .plant-card .nature-photo{min-height:220px;border:0;border-radius:0}
+    .plant-card-body{padding:20px}
+    .plant-card-body span{color:var(--teal);font-size:8px;font-weight:800;letter-spacing:.16em;text-transform:uppercase}
+    .plant-card-body h3{font:500 24px/1.1 var(--font-title,'Cormorant Garamond',serif);margin:9px 0}
+    .plant-card-body p{color:var(--muted);font-size:10px;line-height:1.8;margin:0}
+    .forest-preserve{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:35px}
+    .preserve-card{padding:24px;border:1px solid var(--nature-line);border-radius:10px;background:linear-gradient(145deg,rgba(13,34,53,.8),rgba(8,24,39,.8))}
+    .preserve-card strong{display:block;color:var(--teal);font:500 32px var(--font-title,'Cormorant Garamond',serif);margin-bottom:5px}
+    .preserve-card p{margin:0;color:var(--muted);font-size:11px;line-height:1.8}
+    .nature-gallery{display:grid;grid-template-columns:1.15fr .85fr .85fr;grid-template-rows:190px 190px;gap:12px;margin-top:36px}
+    .nature-gallery .nature-photo{min-height:0}
+    .nature-gallery .nature-photo:first-child{grid-row:span 2}
+    .nature-gallery .nature-photo:nth-child(2){grid-column:span 2}
+    .nature-end{position:relative;overflow:hidden;padding:100px 0;background:linear-gradient(90deg,rgba(4,16,27,.92),rgba(4,16,27,.48)),url("images/nature/forest-path.PNG") center/cover,#102b38}
+    .nature-end h2{font:500 clamp(42px,6vw,72px)/.98 var(--font-title,'Cormorant Garamond',serif);margin:12px 0 18px}
+    .nature-end h2 em{color:var(--teal)}
+    .nature-end p{max-width:650px;color:#c1d2dc;font-size:13px;line-height:2}
+    .nature-source{padding:55px 0 65px;border-top:1px solid var(--nature-line)}
+    .nature-source h3{font:500 27px var(--font-title,'Cormorant Garamond',serif);margin:0 0 15px}
+    .nature-source ol{padding-left:20px;color:var(--muted);font-size:10px;line-height:2.1}
+    .nature-source a{color:var(--teal);text-decoration:underline;text-decoration-color:rgba(45,226,196,.35);text-underline-offset:3px}
+    .nature-source p{max-width:850px;color:var(--muted);font-size:11px;line-height:1.9}
+    .nature-footer{padding:28px 20px;text-align:center;border-top:1px solid var(--nature-line);color:#7890a3;font-size:9px;letter-spacing:.12em}
+    .nature-top{position:fixed;z-index:900;right:22px;bottom:22px;width:44px;height:44px;border:1px solid rgba(45,226,196,.35);border-radius:50%;background:rgba(9,28,45,.88);color:var(--teal);font-size:20px;cursor:pointer;opacity:0;visibility:hidden;transform:translateY(8px);transition:.25s;backdrop-filter:blur(10px)}
+    .nature-top.visible{opacity:1;visibility:visible;transform:none}
+    .nature-page .header .nav-link.current{color:var(--teal)}
+    .nature-page .header .nav-link.current::after{transform:scaleX(1)}
+    .nature-page .nature-reveal{opacity:0;transform:translateY(22px);transition:opacity .7s ease,transform .7s ease}
+    .nature-page .nature-reveal.visible{opacity:1;transform:none}
+    @media(max-width:900px){.nature-intro{grid-template-columns:1fr;gap:28px}.nature-feature,.nature-feature.reverse{grid-template-columns:1fr;gap:25px}.nature-feature.reverse .nature-photo{order:0}.nature-section-heading{align-items:flex-start;flex-direction:column}.water-cards,.plant-grid{grid-template-columns:repeat(2,1fr)}.fishing-panel{grid-template-columns:1fr}.fishing-mark{height:150px}}
+    @media(max-width:700px){.nature-hero{min-height:760px;min-height:90svh;padding:150px 24px 75px}.nature-hero h1{font-size:clamp(56px,14vw,82px)}.nature-hero-meta{display:none}.nature-wrap{width:calc(100% - 36px)}.nature-intro{padding:55px 0}.nature-section-block{padding:70px 0}.nature-photo{min-height:300px}.water-cards,.plant-grid,.forest-preserve{grid-template-columns:1fr}.nature-gallery{grid-template-columns:1fr 1fr;grid-template-rows:190px 150px}.nature-gallery .nature-photo:first-child{grid-row:span 2}.nature-gallery .nature-photo:nth-child(2){grid-column:span 1}.nature-gallery .nature-photo:last-child{display:none}.nature-end{padding:75px 0}.nature-stats{gap:8px}.nature-stat{padding:16px;min-height:112px}}
+    @media(prefers-reduced-motion:reduce){.nature-hero::before{animation:none}.nature-page *{scroll-behavior:auto!important;transition-duration:.01ms!important}}
+    /* Исправление расположения вводного блока */
+.nature-page .nature-intro {
+    grid-template-columns: minmax(0, 1.1fr) minmax(0, .9fr);
+}
+
+.nature-page .nature-stats {
+    grid-column: 1 / -1;
+}
+/* Защита сеток страницы природы от переполнения */
+.nature-page .nature-feature {
+    grid-template-columns: minmax(0, 1.02fr) minmax(0, .98fr);
+}
+
+.nature-page .nature-feature.reverse {
+    grid-template-columns: minmax(0, .98fr) minmax(0, 1.02fr);
+}
+
+.nature-page .nature-photo,
+.nature-page .nature-copy,
+.nature-page .nature-intro > div {
+    min-width: 0;
+}
+
+.nature-page img {
+    max-width: 100%;
+}
+
+/* ==================================================
+   ИСПРАВЛЕНИЕ КОНФЛИКТОВ С ОБЩИМ STYLE.CSS
+   Только для страницы nature.html
+   ================================================== */
+
+/* Главный контейнер страницы — обычный блочный контейнер,
+   а не двухколоночная сетка главной страницы */
+.nature-page .nature-wrap {
+    display: block;
+    width: min(1160px, calc(100% - 48px));
+    max-width: none;
+    margin: 0 auto;
+    gap: 0;
+}
+
+/* Восстанавливаем правильные размеры фотографий */
+.nature-page .nature-photo {
+    min-width: 0;
+    box-shadow: none;
+}
+
+/* Фотографии не должны наследовать затемнение
+   и фильтры из старого блока главной страницы */
+.nature-page .nature-photo img {
+    filter: none;
+}
+
+/* Карточки растений */
+.nature-page .plant-card .nature-photo {
+    min-height: 220px;
+}
+
+/* Галерея сезонов */
+.nature-page .nature-gallery .nature-photo {
+    min-height: 0;
+}
+
+/* Адаптация контейнера на мобильных устройствах */
+@media (max-width: 700px) {
+    .nature-page .nature-wrap {
+        width: calc(100% - 36px);
+    }
+}
+
+  </style>
+</head>
+<body class="nature-page">
+  <div class="ambient ambient-one" aria-hidden="true"></div><div class="ambient ambient-two" aria-hidden="true"></div>
+  <header class="header" id="header">
+    <a href="index.html" class="logo" aria-label="Черноголовка — главная страница">
+      <span class="logo-symbol" aria-hidden="true"><svg viewBox="0 0 48 48" role="img"><path class="mark-frame" d="M24 3.8 40.2 13v18.1L24 40.4 7.8 31.1V13L24 3.8Z"/><path class="mark-orbit" d="M10.5 27.5c4.3-10.6 18.4-16.1 27.1-7.9"/><path class="mark-leaf" d="M17.2 29.8c.2-7.2 5.2-12.1 13.8-13.2-.5 8.5-5.3 13.1-13.8 13.2Z"/><path class="mark-vein" d="M17.8 29.3 27.9 19"/><circle class="mark-star" cx="36.5" cy="11.5" r="2"/></svg></span>
+      <span class="logo-text">ЧЕРНОГОЛОВКА<small>ГОРОД НАУКИ И ПРИРОДЫ</small></span>
+    </a>
+    <nav class="top-nav" id="topNav" aria-label="Основная навигация">
+      <a href="index.html#home" class="nav-link">Главная</a><a href="map.html" class="nav-link">Карта</a><a href="index.html#routes" class="nav-link">Маршруты</a><a href="index.html#places" class="nav-link">Места</a><a href="history.html" class="nav-link">История</a><a href="education.html" class="nav-link">Наука</a><a href="nature.html" class="nav-link current" aria-current="page">Природа</a><a href="index.html#reviews" class="nav-link">Отзывы</a>
+    </nav>
+    <div class="header-tools"><button class="history-control" id="backButton" type="button" aria-label="Назад" title="Назад"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg></button><button class="history-control" id="forwardButton" type="button" aria-label="Вперёд" title="Вперёд"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></button><button class="menu-button" id="menuButton" type="button" aria-label="Открыть меню" aria-expanded="false" aria-controls="topNav"><span></span><span></span></button></div>
+  </header>
+  <main>
+    <section class="nature-hero hero" id="home">
+      <div class="nature-hero-content"><span class="eyebrow">ПРИРОДА ПОДМОСКОВЬЯ · ЧЕРНОГОЛОВКА</span><h1>Там, где город<br>встречается с <em>природой</em></h1><p>Тихие озёра, извилистая река, хвойные и смешанные леса, береговые заросли и мир растений. Природа здесь — не фон городской жизни, а её неотъемлемая часть.</p><a class="hero-button" href="#water"><span>Открыть природный мир</span><b>↓</b></a></div>
+      <span class="nature-hero-meta">ЛЕСА · ВОДА · ЖИЗНЬ</span>
+    </section>
+
+    <div class="nature-wrap">
+      <section class="nature-intro nature-reveal">
+        <div><span class="nature-kicker">ПРИРОДНЫЙ ХАРАКТЕР ГОРОДА</span><h2>Черноголовка —<br><em>зелёный наукоград</em></h2></div>
+        <div class="nature-intro-copy"><p>Черноголовка расположена среди лесных массивов северо-востока Подмосковья. Природное окружение определяет её облик: городские кварталы соседствуют с лесом, водоёмами и влажными низинами.</p><p>Здесь можно сменить городской шум на шелест деревьев, пройтись вдоль воды, понаблюдать за птицами или провести время с удочкой. Эта страница — небольшой путеводитель по природной стороне города.</p></div>
+        <div class="nature-stats"><div class="nature-stat"><strong>61,8%</strong><span>территории городского округа покрыто лесами — по данным программы развития округа</span></div><div class="nature-stat"><strong>19 га</strong><span>общая площадь двух основных озёр — Северного и Южного</span></div><div class="nature-stat"><strong>1987</strong><span>год образования Черноголовского природного заказника</span></div><div class="nature-stat"><strong>Клязьма</strong><span>река, в бассейн которой входит река Черноголовка</span></div></div>
+      </section>
+    </div>
+
+    <section class="nature-section-block alt" id="water">
+      <div class="nature-wrap">
+        <div class="nature-section-heading nature-reveal"><div><span class="nature-kicker">01 / ВОДНАЯ ТЕРРИТОРИЯ</span><h2>Город <em>у воды</em></h2></div><p>Вода формирует особый ритм местного ландшафта: от городских озёр и речных берегов до влажных лугов и небольших водотоков.</p></div>
+        <div class="nature-feature nature-reveal">
+          <div class="nature-photo"><img src="images/nature/lake-shore.JFIF" alt="Берег озера в Черноголовке" loading="lazy" onerror="this.style.display='none'"><span class="photo-index">01</span><span class="photo-caption">Озёрные берега Черноголовки</span></div>
+          <div class="nature-copy"><h3>Северное и Южное <em>озёра</em></h3><p>Два главных городских водоёма — <strong>Северное и Южное озёра</strong>. Их суммарная площадь составляет около 19 гектаров. Вокруг водоёмов сформированы рекреационные зоны, поэтому они важны не только для природного ландшафта, но и для повседневного отдыха жителей.</p><p>Береговая линия меняется вместе с сезонами: летом здесь особенно заметна прибрежная растительность, осенью отражения деревьев окрашивают воду, а зимой водоёмы становятся частью спокойного заснеженного пейзажа.</p><div class="nature-note">Важно: наличие водоёма рядом с городом не означает, что вся его акватория предназначена для купания или рыбалки. Ориентируйтесь на действующие местные правила и информационные знаки.</div></div>
+        </div>
+        <div class="water-cards nature-reveal"><article class="water-card"><span>ВОДОЁМ 01</span><h3>Северное озеро</h3><p>Часть городской водной системы и место, где можно наблюдать сезонные изменения прибрежного ландшафта.</p></article><article class="water-card"><span>ВОДОЁМ 02</span><h3>Южное озеро</h3><p>Второй крупный городской водоём, вместе с Северным формирующий заметную водную территорию Черноголовки.</p></article><article class="water-card"><span>РЕЧНАЯ СИСТЕМА</span><h3>Река Черноголовка</h3><p>Местная река связана с бассейном Клязьмы. Её берега и водная растительность создают отдельные природные местообитания.</p></article></div>
+      </div>
+    </section>
+
+    <section class="nature-section-block" id="fishing">
+      <div class="nature-wrap">
+        <div class="nature-section-heading nature-reveal"><div><span class="nature-kicker">02 / РЫБАЛКА</span><h2>Тишина, вода и <em>удочка</em></h2></div><p>Рыбалка — особый способ провести время у воды, внимательно наблюдая за природой и меняющимся состоянием водоёма.</p></div>
+        <div class="nature-feature reverse nature-reveal">
+          <div class="nature-photo"><img src="images/nature/fishing.JFIF" alt="Рыбалка на берегу водоёма" loading="lazy" onerror="this.style.display='none'"><span class="photo-index">02</span><span class="photo-caption">Рыбалка как спокойный отдых на природе</span></div>
+          <div class="nature-copy"><h3>Рыбалка как часть <em>местного отдыха</em></h3><p>Окрестности Черноголовки привлекают любителей проводить время на природе. Водная сеть района включает озёра и реку, а значит тема рыбалки естественно дополняет рассказ о местном ландшафте.</p><p>При этом важно различать сам факт наличия воды и разрешённость любительского лова на конкретном участке. Перед поездкой проверьте актуальные ограничения, режим водоёма, сезонные запреты, требования к снастям и нормы вылова. Не оставляйте леску, крючки и упаковку на берегу.</p></div>
+        </div>
+        <div class="fishing-panel nature-reveal"><div><span class="nature-kicker">ОТВЕТСТВЕННЫЙ ОТДЫХ</span><h3>Рыбачить —<br>значит беречь</h3><p>Хорошая рыбалка начинается с уважения к водоёму и его обитателям. Не стоит указывать неподтверждённые «секретные места» или обещать клёв: состояние водоёмов и правила могут меняться.</p></div><div><ul><li>Проверьте, разрешена ли рыбалка именно на выбранном участке.</li><li>Учитывайте сезонные ограничения и официальные правила рыболовства Московской области.</li><li>Не ловите рыбу в местах, где это запрещено знаками или режимом территории.</li><li>Забирайте мусор, леску и упаковку с собой.</li><li>Не разводите костры вне специально оборудованных мест.</li></ul></div></div>
+      </div>
+    </section>
+
+    <section class="nature-section-block alt" id="forests">
+      <div class="nature-wrap">
+        <div class="nature-section-heading nature-reveal"><div><span class="nature-kicker">03 / ЛЕСА И ПРИРОДНЫЕ ТЕРРИТОРИИ</span><h2>Лес — <em>сосед города</em></h2></div><p>Лесные пространства создают природный каркас территории, смягчают городской микроклимат и служат домом для множества видов растений и животных.</p></div>
+        <div class="nature-feature nature-reveal"><div class="nature-photo"><img src="images/nature/forest.JFIF" alt="Смешанный лес в окрестностях Черноголовки" loading="lazy" onerror="this.style.display='none'"><span class="photo-index">03</span><span class="photo-caption">Лесные массивы Подмосковья</span></div><div class="nature-copy"><h3>Лесные массивы <em>вокруг наукограда</em></h3><p>Лес занимает значительную часть территории городского округа. В официальной программе комплексного развития приводится оценка <strong>61,8%</strong>. В лесном окружении Черноголовки встречаются хвойные и смешанные участки, опушки, поляны и влажные понижения.</p><p>Особенно важны переходные зоны между лесом, лугом и водой: здесь меняются условия освещённости и влажности, поэтому соседствуют разные растительные сообщества. Прогулка по лесной тропе позволяет увидеть, насколько разнообразным может быть ландшафт на сравнительно небольшой территории.</p></div></div>
+        <div class="forest-preserve nature-reveal"><div class="preserve-card"><strong>Черноголовский природный заказник</strong><p>Заказник областного значения был образован в 1987 году. В документах округа отмечается значение его лесных и водно-болотных орнитокомплексов.</p></div><div class="preserve-card"><strong>Лес и вода</strong><p>Лесные и водно-болотные местообитания связаны между собой: влажные участки, берега и лесные опушки поддерживают разнообразие природных сообществ.</p></div></div>
+      </div>
+    </section>
+
+    <section class="nature-section-block" id="plants">
+      <div class="nature-wrap">
+        <div class="nature-section-heading nature-reveal"><div><span class="nature-kicker">04 / РАСТИТЕЛЬНЫЙ МИР</span><h2>Растения <em>у воды и в лесу</em></h2></div><p>Растительность помогает понять характер места: по ней можно заметить влажность почвы, близость воды, освещённость и особенности среды.</p></div>
+        <div class="plant-grid nature-reveal">
+          <article class="plant-card"><div class="nature-photo"><img src="images/nature/pine-forest.PNG" alt="Сосновый лес" loading="lazy" onerror="this.style.display='none'"><span class="photo-caption">Хвойные участки</span></div><div class="plant-card-body"><span>ЛЕСНОЙ ЯРУС</span><h3>Сосны и еловые участки</h3><p>Хвойные деревья формируют характерный облик части подмосковных лесов. На сухих и более светлых участках заметны сосны, в более влажных и затенённых местах могут встречаться еловые участки.</p></div></article>
+          <article class="plant-card"><div class="nature-photo"><img src="images/nature/forest-plants.JFIF" alt="Лесные травы и папоротники" loading="lazy" onerror="this.style.display='none'"><span class="photo-caption">Подлесок и травы</span></div><div class="plant-card-body"><span>НИЖНИЙ ЯРУС</span><h3>Папоротники и лесные травы</h3><p>Под пологом деревьев растут теневыносливые травы, мхи и папоротники. Их состав зависит от освещения, типа почвы и степени увлажнения.</p></div></article>
+          <article class="plant-card"><div class="nature-photo"><img src="images/nature/water-plants.PNG" alt="Прибрежные водные растения" loading="lazy" onerror="this.style.display='none'"><span class="photo-caption">Берега и мелководья</span></div><div class="plant-card-body"><span>ВОДНАЯ РАСТИТЕЛЬНОСТЬ</span><h3>Тростник, осоки и кувшинки</h3><p>Для речных берегов и влажных участков характерны прибрежно-водные растения. В описаниях реки Черноголовки упоминаются тростник, рогоз, осоки, стрелолист и жёлтая кувшинка.</p></div></article>
+        </div>
+        <div class="nature-note nature-reveal">Наблюдайте за растениями, не выкапывая их и не повреждая заросли. В природных территориях особенно важно оставлять растения и их местообитания нетронутыми.</div>
+      </div>
+    </section>
+
+    <section class="nature-section-block alt" id="seasons">
+      <div class="nature-wrap">
+        <div class="nature-section-heading nature-reveal"><div><span class="nature-kicker">05 / ПРИРОДА В ТЕЧЕНИЕ ГОДА</span><h2>Четыре времени <em>одного края</em></h2></div><p>Один и тот же берег или лесная тропа каждый сезон выглядит по-разному — и каждый раз открывает новые детали.</p></div>
+        <div class="nature-gallery nature-reveal">
+          <div class="nature-photo"><img src="images/nature/summer.PNG" alt="Летняя природа Черноголовки" loading="lazy" onerror="this.style.display='none'"><span class="photo-caption">Лето · зелёные кроны</span></div>
+          <div class="nature-photo"><img src="images/nature/autumn.PNG" alt="Осенний лес" loading="lazy" onerror="this.style.display='none'"><span class="photo-caption">Осень · цвет листвы</span></div>
+          <div class="nature-photo"><img src="images/nature/winter.PNG" alt="Зимний лес" loading="lazy" onerror="this.style.display='none'"><span class="photo-caption">Зима · тишина леса</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="nature-end"><div class="nature-wrap"><span class="nature-kicker">БЕРЕЖНОЕ ОТНОШЕНИЕ К ПРИРОДЕ</span><h2>Оставить после себя<br><em>только следы на тропе</em></h2><p>Природная Черноголовка ценна не только красивыми видами. Это лесные и водные местообитания, растения, птицы и другие живые организмы. Чем внимательнее мы относимся к ним сегодня, тем больше у города шансов сохранить эту природную близость.</p><a href="map.html" class="hero-button"><span>Посмотреть город на карте</span><b>↗</b></a></div></section>
+
+    <div class="nature-wrap"><section class="nature-source" id="sources"><span class="nature-kicker">ИСТОЧНИКИ И ПОЛЕЗНЫЕ МАТЕРИАЛЫ</span><h3>На чём основан рассказ</h3><p>Основные количественные сведения и описания местной природы приведены по открытым документам и справочным материалам. Информация о разрешённых местах рыбалки намеренно не конкретизируется без отдельного подтверждения действующих правил.</p><ol>
+      <li><a href="https://base.garant.ru/36777032/" target="_blank" rel="noopener">Программа комплексного социально-экономического развития городского округа Черноголовка на 2013–2017 годы</a> — доля лесов, площадь Северного и Южного озёр, сведения о заказнике.</li>
+      <li><a href="https://waterresources.ru/reki/chernogolovka-reka/" target="_blank" rel="noopener">Река Черноголовка — справочные сведения</a> — описание водотока, прибрежной растительности и водной системы.</li>
+      <li><a href="https://base.garant.ru/414685272/" target="_blank" rel="noopener">Правила использования водных объектов для рекреационных целей на территории городского округа Черноголовка</a> — местные требования к отдыху у воды.</li>
+      <li><a href="https://50.mchs.gov.ru/deyatelnost/press-centr/novosti/5774299" target="_blank" rel="noopener">Главное управление МЧС России по Московской области</a> — рекомендации по безопасности на водных объектах.</li>
+    </ol></section></div>
+  </main>
+  <footer class="nature-footer">ЧЕРНОГОЛОВКА · ПРИРОДА, ВОДА И ЛЕСА · ПУТЕВОДИТЕЛЬ ПО ГОРОДУ</footer>
+  <button class="nature-top" id="toTop" type="button" aria-label="Наверх">↑</button>
+  <script src="script.js"></script>
+  <script>
+    // Локальные анимации, прокрутка к началу и плавное появление материалов.
+    document.querySelectorAll('.nature-reveal').forEach(el => {
+      if ('IntersectionObserver' in window) {
+        const observer = new IntersectionObserver(entries => entries.forEach(entry => {
+          if (entry.isIntersecting) { entry.target.classList.add('visible'); observer.unobserve(entry.target); }
+        }), { threshold: 0.12 });
+        observer.observe(el);
+      } else el.classList.add('visible');
+    });
+    const topButton = document.getElementById('toTop');
+    window.addEventListener('scroll', () => topButton.classList.toggle('visible', window.scrollY > 600), {passive:true});
+    topButton.addEventListener('click', () => window.scrollTo({top:0,behavior:'smooth'}));
+  </script>
+</body>
+</html>
