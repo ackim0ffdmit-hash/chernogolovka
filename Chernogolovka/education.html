@@ -1,0 +1,512 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#06111d">
+  <meta name="description" content="Образование и наука Черноголовки: научные институты, открытия, история наукограда и образовательные возможности.">
+  <title>Наука и образование — Черноголовка</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Cormorant+Garamond:wght@500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg:#06111d; --bg-soft:#081827; --panel:#0a1a2b; --panel-2:#0d2235;
+      --line:#16324d; --text:#d8ecf7; --muted:#91aabd; --teal:#2de2c4;
+      --blue:#3aa0ff; --amber:#f2b134; --glass:rgba(7,20,33,.76);
+      --serif:"Cormorant Garamond", Georgia, serif; --sans:"Manrope",Arial,sans-serif;
+      --header-height:82px;
+    }
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth;scroll-padding-top:100px}
+    body{margin:0;background:var(--bg);color:var(--text);font-family:var(--sans);line-height:1.7;overflow-x:hidden}
+    body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:-1;background:radial-gradient(ellipse at 80% 10%,rgba(45,226,196,.07),transparent 35%),radial-gradient(ellipse at 0% 60%,rgba(58,160,255,.06),transparent 38%)}
+    a{color:inherit;text-decoration:none}
+    img{display:block;max-width:100%}
+    button{font:inherit}
+    .container{width:min(1160px,calc(100% - 48px));margin-inline:auto}
+    .site-header{position:fixed;z-index:1000;inset:0 0 auto;height:var(--header-height);background:rgba(5,16,27,.56);backdrop-filter:blur(18px);border-bottom:1px solid rgba(125,160,184,.13);transition:background .3s,border-color .3s}
+    .site-header.scrolled{background:rgba(5,16,27,.94);border-color:var(--line)}
+    .nav-wrap{height:100%;display:flex;align-items:center;justify-content:space-between;gap:24px}
+    .brand{display:flex;align-items:center;gap:12px;flex-shrink:0;font-size:13px;font-weight:800;letter-spacing:.18em}
+    .brand-mark{width:37px;height:37px;border:1px solid rgba(45,226,196,.65);border-radius:50%;display:grid;place-items:center;color:var(--teal);font-family:var(--serif);font-size:24px;line-height:1}
+    .nav-links{display:flex;align-items:center;gap:clamp(12px,1.8vw,25px)}
+    .nav-links a{font-size:11px;font-weight:700;letter-spacing:.045em;color:#c1d4e0;white-space:nowrap;transition:color .2s}
+    .nav-links a:hover,.nav-links a.active{color:var(--teal)}
+    .menu-toggle{display:none;border:1px solid var(--line);background:rgba(10,26,43,.8);color:var(--text);width:43px;height:43px;border-radius:12px;cursor:pointer;font-size:21px}
+    .hero{min-height: min(850px,100svh);height:780px;max-height:940px;position:relative;display:flex;align-items:flex-end;isolation:isolate;overflow:hidden}
+    .hero-bg{position:absolute;inset:0;z-index:-2;background:#102b38}
+    .hero-bg img{width:100%;height:100%;object-fit:cover;object-position:center 48%;filter:saturate(.82);transform:scale(1.015)}
+    .hero::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(3,13,22,.86) 0%,rgba(3,13,22,.52) 48%,rgba(3,13,22,.16) 100%),linear-gradient(0deg,#06111d 0%,rgba(6,17,29,.08) 57%,rgba(6,17,29,.26) 100%)}
+    .hero-content{padding-top:calc(var(--header-height) + 70px);padding-bottom:105px;max-width:850px}
+    .eyebrow{display:flex;align-items:center;gap:12px;color:var(--teal);font-size:11px;font-weight:800;letter-spacing:.2em;text-transform:uppercase}
+    .eyebrow::before{content:"";width:34px;height:1px;background:var(--teal)}
+    h1,h2,h3,p{margin-top:0}
+    h1{font-family:var(--serif);font-size:clamp(58px,8.5vw,112px);font-weight:600;line-height:.91;letter-spacing:-.035em;margin:24px 0}
+    h1 span{color:var(--teal);font-style:italic}
+    .hero-lead{font-size:clamp(15px,1.6vw,19px);color:#d1e1e9;max-width:600px;line-height:1.8;margin-bottom:32px}
+    .hero-actions{display:flex;flex-wrap:wrap;gap:13px}
+    .btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;padding:13px 20px;border-radius:4px;font-size:11px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;transition:transform .25s,background .25s,border-color .25s}
+    .btn:hover{transform:translateY(-3px)}
+    .btn-primary{background:var(--teal);color:#04151b;border:1px solid var(--teal)}
+    .btn-ghost{border:1px solid rgba(216,236,247,.45);color:var(--text);background:rgba(6,17,29,.18)}
+    .hero-note{position:absolute;right:4.5%;bottom:88px;writing-mode:vertical-rl;color:rgba(216,236,247,.62);font-size:10px;letter-spacing:.22em;text-transform:uppercase}
+    .intro-strip{border-bottom:1px solid var(--line);background:#081725}
+    .intro-grid{display:grid;grid-template-columns:1.3fr repeat(3,1fr);gap:0}
+    .intro-cell{padding:27px 25px;border-right:1px solid var(--line)}
+    .intro-cell:first-child{padding-left:0}
+    .intro-cell:last-child{border:0}
+    .intro-number{font-family:var(--serif);font-size:36px;color:var(--teal);line-height:1.1}
+    .intro-label{font-size:11px;color:var(--muted);margin-top:5px}
+    .intro-copy{font-size:13px;color:#b8cbd7;line-height:1.65;max-width:280px}
+    section{padding:110px 0;position:relative}
+    .section-top{display:flex;justify-content:space-between;align-items:flex-end;gap:35px;margin-bottom:48px}
+    .section-kicker{font-size:10px;font-weight:800;letter-spacing:.2em;color:var(--teal);text-transform:uppercase;margin-bottom:13px}
+    h2{font-family:var(--serif);font-weight:600;font-size:clamp(42px,5.4vw,70px);line-height:.98;letter-spacing:-.025em;margin-bottom:0}
+    h2 em{color:var(--teal);font-weight:500}
+    .section-desc{max-width:430px;color:var(--muted);font-size:13px;line-height:1.85;margin:0}
+    .story-grid{display:grid;grid-template-columns:1fr 1fr;gap:65px;align-items:center}
+    .story-image{position:relative;min-height:480px}
+    .story-image img{width:100%;height:480px;object-fit:cover;border-radius:3px;filter:saturate(.78)}
+    .image-caption{position:absolute;left:22px;bottom:22px;padding:13px 17px;background:rgba(5,17,28,.83);border-left:2px solid var(--teal);font-size:10px;letter-spacing:.08em;text-transform:uppercase}
+    .story-copy p{color:#afc3d1;font-size:14px;line-height:1.95}
+    .story-copy p strong{color:var(--text);font-weight:700}
+    .quote{font-family:var(--serif);font-size:27px;line-height:1.3;color:#e2f2f7;border-left:2px solid var(--teal);padding:4px 0 4px 22px;margin:28px 0}
+    .timeline-section{background:linear-gradient(180deg,#081827,#071522)}
+    .timeline{position:relative;display:grid;grid-template-columns:repeat(4,1fr);gap:26px;margin-top:55px}
+    .timeline::before{content:"";position:absolute;top:8px;left:0;right:0;height:1px;background:var(--line)}
+    .time-item{position:relative;padding-top:34px}
+    .time-item::before{content:"";position:absolute;top:2px;left:0;width:13px;height:13px;border-radius:50%;background:var(--teal);box-shadow:0 0 0 6px rgba(45,226,196,.1)}
+    .time-year{font-family:var(--serif);font-size:35px;color:var(--teal);margin-bottom:8px}
+    .time-item h3{font-size:14px;margin-bottom:8px}
+    .time-item p{font-size:12px;color:var(--muted);line-height:1.8;margin:0}
+    .discoveries{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+    .discovery{min-height:230px;padding:27px;background:linear-gradient(145deg,rgba(13,34,53,.96),rgba(8,24,39,.96));border:1px solid var(--line);position:relative;overflow:hidden;transition:transform .3s,border-color .3s}
+    .discovery:hover{transform:translateY(-5px);border-color:rgba(45,226,196,.55)}
+    .discovery-index{font-family:var(--serif);font-size:30px;color:rgba(45,226,196,.5);margin-bottom:25px}
+    .discovery h3{font-size:16px;margin-bottom:9px}
+    .discovery p{font-size:12px;color:var(--muted);line-height:1.8;margin:0}
+    .discovery::after{content:"";position:absolute;width:120px;height:120px;border:1px solid rgba(45,226,196,.09);border-radius:50%;right:-54px;bottom:-65px}
+    .institutes-section{background:#081725}
+    .institute-grid{display:grid;grid-template-columns:repeat(6,1fr);gap:14px}
+    .institute{grid-column:span 2;background:var(--panel);border:1px solid var(--line);overflow:hidden;transition:transform .3s,border-color .3s}
+    .institute:nth-child(4){grid-column:2/span 2}
+    .institute:hover{transform:translateY(-5px);border-color:rgba(45,226,196,.5)}
+    .institute-photo{height:210px;overflow:hidden;background:#102b3c}
+    .institute-photo img{width:100%;height:100%;object-fit:cover;transition:transform .6s;filter:saturate(.78)}
+    .institute:hover .institute-photo img{transform:scale(1.05)}
+    .institute-body{padding:23px}
+    .institute-code{font-size:10px;letter-spacing:.16em;color:var(--teal);font-weight:800}
+    .institute h3{font-family:var(--serif);font-size:26px;line-height:1.1;margin:10px 0}
+    .institute p{font-size:12px;color:var(--muted);line-height:1.8;margin:0}
+    .lab-feature{display:grid;grid-template-columns:1.05fr .95fr;background:#0b1d2e;border:1px solid var(--line);margin-top:70px}
+    .lab-feature img{width:100%;height:100%;min-height:360px;object-fit:cover;filter:saturate(.75)}
+    .lab-copy{padding:clamp(30px,5vw,65px);align-self:center}
+    .lab-copy h3{font-family:var(--serif);font-size:40px;line-height:1.05;margin:12px 0 18px}
+    .lab-copy p{font-size:13px;color:var(--muted);line-height:1.9}
+    .impact-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--line);border:1px solid var(--line);margin-top:50px}
+    .impact{background:var(--bg);padding:28px 24px;min-height:190px}
+    .impact-icon{font-size:23px;color:var(--teal);margin-bottom:20px}
+    .impact h3{font-size:14px;margin-bottom:8px}
+    .impact p{font-size:11px;color:var(--muted);line-height:1.8;margin:0}
+    .education-section{background:linear-gradient(180deg,#081725,#06111d)}
+    .education-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:48px}
+    .education-card{display:grid;grid-template-columns:180px 1fr;min-height:205px;background:var(--panel);border:1px solid var(--line);overflow:hidden}
+    .education-card img{width:100%;height:100%;object-fit:cover;filter:saturate(.78)}
+    .education-card div{padding:22px}
+    .education-card h3{font-family:var(--serif);font-size:25px;line-height:1.1;margin-bottom:9px}
+    .education-card p{font-size:11px;color:var(--muted);line-height:1.8;margin:0}
+    .education-list{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:18px}
+    .education-point{border-top:1px solid var(--teal);padding:20px 4px 0}
+    .education-point h3{font-size:13px;margin-bottom:7px}
+    .education-point p{font-size:11px;color:var(--muted);line-height:1.8;margin:0}
+    .culture{display:grid;grid-template-columns:.8fr 1.2fr;gap:60px;align-items:center}
+    .culture-panel{padding:38px;background:linear-gradient(145deg,#0d2639,#091a2a);border:1px solid var(--line)}
+    .culture-panel h3{font-family:var(--serif);font-size:35px;line-height:1.1}
+    .culture-panel p{font-size:13px;color:var(--muted);line-height:1.9}
+    .culture-tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
+    .culture-tags span{font-size:10px;color:#c5d9e4;border:1px solid var(--line);padding:7px 10px}
+    .final-banner{padding:80px 0;background:linear-gradient(110deg,rgba(6,17,29,.94),rgba(6,17,29,.76)),url("images/gorod.PNG") center/cover}
+    .final-inner{display:flex;justify-content:space-between;align-items:center;gap:35px}
+    .final-inner h2{max-width:650px}
+    footer{background:#040d16;border-top:1px solid var(--line);padding:35px 0}
+    .footer-inner{display:flex;justify-content:space-between;gap:25px;align-items:center}
+    .footer-note{font-size:10px;color:#718b9d;letter-spacing:.06em}
+    .footer-links{display:flex;gap:20px;flex-wrap:wrap}
+    .footer-links a{font-size:10px;color:#9bb2c1}
+    .footer-links a:hover{color:var(--teal)}
+    .reveal{opacity:0;transform:translateY(24px);transition:opacity .7s ease,transform .7s ease}
+    .reveal.visible{opacity:1;transform:none}
+    .photo-fallback{background:linear-gradient(135deg,#102b3c,#0a1a2b)}
+    @media(max-width:1050px){
+      .nav-links{gap:12px}.nav-links a{font-size:10px}
+      .institute-grid{grid-template-columns:repeat(2,1fr)}
+      .institute,.institute:nth-child(4){grid-column:auto}
+      .institute:last-child{grid-column:1/-1}
+      .impact-grid{grid-template-columns:repeat(2,1fr)}
+    }
+    @media(max-width:800px){
+      :root{--header-height:72px}
+      .menu-toggle{display:block}
+      .nav-links{display:none;position:absolute;top:var(--header-height);left:0;right:0;padding:18px 24px 24px;background:rgba(5,16,27,.98);border-bottom:1px solid var(--line);flex-direction:column;align-items:stretch;gap:0}
+      .nav-links.open{display:flex}
+      .nav-links a{padding:12px 0;border-bottom:1px solid rgba(22,50,77,.55);font-size:12px}
+      .hero{height:720px;min-height:680px}
+      .hero-content{padding-bottom:85px}
+      .hero-note{display:none}
+      .intro-grid{grid-template-columns:repeat(3,1fr)}
+      .intro-cell:first-child{grid-column:1/-1;border-bottom:1px solid var(--line);padding:23px 0}
+      .intro-cell{padding:20px 14px}
+      .story-grid,.culture{grid-template-columns:1fr;gap:35px}
+      .story-image{min-height:350px}.story-image img{height:350px}
+      .timeline{grid-template-columns:repeat(2,1fr);row-gap:35px}
+      .timeline::before{display:none}
+      .discoveries{grid-template-columns:repeat(2,1fr)}
+      .lab-feature{grid-template-columns:1fr}
+      .lab-feature img{max-height:350px}
+      .education-grid{grid-template-columns:1fr}
+      .final-inner{align-items:flex-start;flex-direction:column}
+    }
+    @media(max-width:560px){
+      .container{width:min(100% - 34px,1160px)}
+      section{padding:78px 0}
+      .hero{height:690px;min-height:650px}
+      .hero::before{background:linear-gradient(90deg,rgba(3,13,22,.8),rgba(3,13,22,.36)),linear-gradient(0deg,#06111d 0%,transparent 80%)}
+      h1{font-size:59px}
+      .hero-content{padding-bottom:70px}
+      .intro-grid{grid-template-columns:1fr 1fr}
+      .intro-cell:nth-child(3){border-right:0}
+      .section-top{display:block;margin-bottom:34px}
+      .section-desc{margin-top:20px}
+      .timeline,.discoveries,.institute-grid,.impact-grid,.education-list{grid-template-columns:1fr}
+      .institute:last-child{grid-column:auto}
+      .education-card{grid-template-columns:115px 1fr}
+      .education-card div{padding:16px}
+      .education-card h3{font-size:21px}
+      .education-card p{font-size:10px}
+      .footer-inner{align-items:flex-start;flex-direction:column}
+      .quote{font-size:24px}
+    }
+    @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{transition:none!important;animation:none!important}.reveal{opacity:1;transform:none}}
+  /* ===== Шапка как на главной странице ===== */
+:root{--line-light:rgba(157,202,220,.16)}
+.header{position:fixed;z-index:1000;top:18px;left:3%;width:94%;min-height:76px;display:flex;align-items:center;justify-content:space-between;gap:22px;padding:12px 20px;background:transparent;border:1px solid transparent;box-shadow:none;opacity:1;visibility:visible;pointer-events:auto;transition:opacity .08s linear,visibility .08s linear}
+.logo{display:flex;align-items:center;gap:11px;flex:0 0 auto}
+.logo-symbol{position:relative;width:43px;height:43px;display:grid;place-items:center;flex:0 0 43px;border:1px solid rgba(45,226,196,.46);border-radius:13px;color:var(--teal);background:linear-gradient(145deg,rgba(45,226,196,.12),rgba(58,160,255,.045));box-shadow:inset 0 0 18px rgba(45,226,196,.07),0 0 20px rgba(45,226,196,.06)}
+.logo-symbol svg{width:36px;height:36px;overflow:visible}
+.logo-symbol .mark-frame{fill:none;stroke:rgba(45,226,196,.48);stroke-width:1}
+.logo-symbol .mark-orbit{fill:none;stroke:#3aa0ff;stroke-width:1.25;stroke-linecap:round}
+.logo-symbol .mark-leaf{fill:rgba(45,226,196,.2);stroke:#2de2c4;stroke-width:1.35;stroke-linejoin:round}
+.logo-symbol .mark-vein{fill:none;stroke:#b6fff1;stroke-width:1.1;stroke-linecap:round}
+.logo-symbol .mark-star{fill:#f2b134;filter:drop-shadow(0 0 3px rgba(242,177,52,.65))}
+.logo-text{color:var(--text);font-size:11px;font-weight:800;letter-spacing:2px;white-space:nowrap;line-height:1.4}
+.logo-text small{display:block;margin-top:4px;color:var(--muted);font-size:7px;font-weight:500;letter-spacing:1.6px}
+.top-nav{display:flex;align-items:center;justify-content:center;gap:clamp(9px,1.25vw,19px);padding:0;border:0;background:transparent}
+.nav-link{position:relative;padding:10px 0;color:#e2edf3;font-size:10px;font-weight:700;white-space:nowrap;text-shadow:0 2px 12px rgba(0,0,0,.85);transition:color .25s ease}
+.nav-link::after{content:"";position:absolute;right:0;bottom:3px;left:0;height:1px;background:var(--teal);transform:scaleX(0);transform-origin:left;transition:transform .25s ease}
+.nav-link:hover,.nav-link.active{color:var(--teal)}
+.nav-link:hover::after,.nav-link.active::after{transform:scaleX(1)}
+.header-tools{display:flex;align-items:center;gap:7px}
+.history-control,.menu-button{width:34px;height:34px;display:grid;place-items:center;border:1px solid var(--line-light);border-radius:9px;background:rgba(255,255,255,.035);color:var(--text);cursor:pointer;transition:.25s ease}
+.history-control:hover,.menu-button:hover{border-color:var(--teal);color:var(--teal);background:rgba(45,226,196,.08)}
+.history-control svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.menu-button{display:none;padding:7px}
+.menu-button span{display:block;width:17px;height:1px;margin:3px auto;background:var(--text);transition:transform .25s ease}
+.menu-button.active span:first-child{transform:translateY(3.5px) rotate(45deg)}
+.menu-button.active span:last-child{transform:translateY(-3.5px) rotate(-45deg)}
+@media(max-width:1180px){
+  .header{gap:13px;padding:11px 15px}
+  .logo-text{font-size:9px;letter-spacing:1.4px}
+  .logo-text small{font-size:6px;letter-spacing:1.1px}
+  .logo-symbol{width:36px;height:36px;flex-basis:36px}
+  .logo-symbol svg{width:31px;height:31px}
+  .top-nav{gap:10px}
+  .nav-link{font-size:9px}
+  .history-control{width:30px;height:30px}
+}
+@media(max-width:980px){
+  .header{top:14px}
+  .top-nav{position:absolute;top:calc(100% + 10px);right:0;left:0;display:flex;flex-direction:column;align-items:stretch;gap:0;padding:10px 22px;border:1px solid rgba(157,202,220,.2);border-radius:12px;background:rgba(6,17,29,.16);backdrop-filter:blur(5px);-webkit-backdrop-filter:blur(5px);opacity:0;visibility:hidden;transform:translateY(-8px);transition:.25s ease}
+  .top-nav.active{opacity:1;visibility:visible;transform:translateY(0)}
+  .nav-link{padding:13px 2px;border-bottom:1px solid rgba(157,202,220,.1);font-size:11px}
+  .nav-link:last-child{border-bottom:0}
+  .nav-link::after{display:none}
+  .menu-button{display:block}
+  .history-control{width:34px;height:34px}
+}
+@media(max-width:480px){
+  .header{top:9px;min-height:65px;padding:9px 11px}
+  .logo{gap:8px}
+  .logo-symbol{width:34px;height:34px;flex-basis:34px}
+  .logo-symbol svg{width:29px;height:29px}
+  .logo-text{font-size:8px;letter-spacing:1px}
+  .logo-text small{font-size:5px;letter-spacing:.9px}
+  .header-tools{gap:5px}
+  .history-control,.menu-button{width:31px;height:31px}
+}
+  </style>
+</head>
+<body>
+ <header class="header" id="header">
+  <a class="logo" href="index.html" aria-label="Черноголовка — главная">
+    <span class="logo-symbol">
+      <svg viewBox="0 0 48 48" aria-hidden="true">
+        <circle class="mark-frame" cx="24" cy="24" r="20"/>
+        <ellipse class="mark-orbit" cx="24" cy="24" rx="19" ry="7" transform="rotate(-24 24 24)"/>
+        <path class="mark-leaf" d="M24 10C30.5 16 31.5 25 24 37C16.5 25 17.5 16 24 10Z"/>
+        <path class="mark-vein" d="M24 14v19M24 21l4-3.5M24 26l-4-3.5"/>
+        <path class="mark-star" d="M36 7.5l1.3 3.2 3.2 1.3-3.2 1.3-1.3 3.2-1.3-3.2-3.2-1.3 3.2-1.3z"/>
+      </svg>
+    </span>
+    <span class="logo-text">ЧЕРНОГОЛОВКА<small>ГОРОД НАУКИ И ПРИРОДЫ</small></span>
+  </a>
+
+  <nav class="top-nav" id="topNav" aria-label="Основная навигация">
+    <a class="nav-link" href="index.html#home">Главная</a>
+    <a class="nav-link" href="map.html">Карта</a>
+    <a class="nav-link" href="index.html#routes">Маршруты</a>
+    <a class="nav-link" href="index.html#places">Места</a>
+    <a class="nav-link" href="history.html">История</a>
+    <a class="nav-link active" href="education.html" aria-current="page">Наука</a>
+    <a class="nav-link" href="index.html#nature">Природа</a>
+    <a class="nav-link" href="index.html#reviews">Отзывы</a>
+  </nav>
+
+  <div class="header-tools">
+    <button class="history-control" id="backButton" type="button" aria-label="Назад">
+      <svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg>
+    </button>
+    <button class="history-control" id="forwardButton" type="button" aria-label="Вперёд">
+      <svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg>
+    </button>
+    <button class="menu-button" id="menuButton" type="button" aria-label="Открыть меню" aria-expanded="false">
+      <span></span><span></span>
+    </button>
+  </div>
+</header>
+
+  <main>
+    <section class="hero" id="top">
+      <div class="hero-bg"><img src="images/hero-forest.png" alt="Лесной пейзаж Черноголовки" onerror="this.onerror=null;this.src='images/gorod.PNG'"></div>
+      <div class="container hero-content">
+        <div class="eyebrow">Научный город среди лесов</div>
+        <h1>Город<br><span>открытий</span></h1>
+        <p class="hero-lead">Черноголовка — место, где фундаментальная наука стала частью городской жизни, а исследования мирового уровня соседствуют с природой и спокойным ритмом небольшого города.</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#institutes">Открыть научный город <span>↗</span></a>
+          <a class="btn btn-ghost" href="index.html">На главную</a>
+        </div>
+      </div>
+      <div class="hero-note">Наука · Образование · Будущее</div>
+    </section>
+
+    <div class="intro-strip">
+      <div class="container intro-grid">
+        <div class="intro-cell"><p class="intro-copy">Наука здесь не отделена от повседневности: она формирует характер города, его образовательную среду и взгляд в будущее.</p></div>
+        <div class="intro-cell"><div class="intro-number">1956</div><div class="intro-label">Начало научной истории</div></div>
+        <div class="intro-cell"><div class="intro-number">5</div><div class="intro-label">Научных институтов РАН</div></div>
+        <div class="intro-cell"><div class="intro-number">∞</div><div class="intro-label">Пространство для открытий</div></div>
+      </div>
+    </div>
+
+    <section id="history">
+      <div class="container">
+        <div class="section-top reveal">
+          <div><div class="section-kicker">Как всё начиналось</div><h2>История<br><em>научного города</em></h2></div>
+          <p class="section-desc">Черноголовка выросла из научного центра в полноценный город, где исследовательская работа, образование и городская среда развивались вместе.</p>
+        </div>
+        <div class="story-grid">
+          <div class="story-image reveal">
+            <img src="images/semenov.jif" alt="Портрет Николая Семёнова" loading="lazy" onerror="this.onerror=null;this.src='images/semenov.JFIF'">
+            <div class="image-caption">Научная традиция и преемственность поколений</div>
+          </div>
+          <div class="story-copy reveal">
+            <p>Современная история Черноголовки связана с развитием фундаментальных исследований во второй половине XX века. В 1956 году здесь начали формировать научный центр, которому предстояло стать одним из заметных исследовательских пространств страны.</p>
+            <p>Постепенно вокруг лабораторий и институтов возникла городская инфраструктура: жилые кварталы, школы, учреждения культуры и места для общения. Научная работа стала не просто профессией жителей, а важной частью местной идентичности.</p>
+            <div class="quote">«Город, в котором любознательность стала частью повседневной жизни».</div>
+            <p>Важную роль в становлении научной среды сыграли выдающиеся учёные, в том числе академик <strong>Николай Николаевич Семёнов</strong>, чьи исследования цепных реакций оказали большое влияние на развитие химической науки.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="timeline-section">
+      <div class="container">
+        <div class="section-top reveal">
+          <div><div class="section-kicker">Время и достижения</div><h2>Путь длиной<br><em>в десятилетия</em></h2></div>
+          <p class="section-desc">Ключевые этапы превращения научного центра в город с собственной исследовательской, образовательной и культурной средой.</p>
+        </div>
+        <div class="timeline">
+          <article class="time-item reveal"><div class="time-year">1956</div><h3>Основание научного центра</h3><p>Начало формирования исследовательской площадки и научной инфраструктуры в Черноголовке.</p></article>
+          <article class="time-item reveal"><div class="time-year">1960–70-е</div><h3>Рост институтов</h3><p>Развитие научных направлений, лабораторий и исследовательских коллективов.</p></article>
+          <article class="time-item reveal"><div class="time-year">1980–90-е</div><h3>Городская среда</h3><p>Укрепление образовательной, культурной и общественной жизни научного городка.</p></article>
+          <article class="time-item reveal"><div class="time-year">Сегодня</div><h3>Новые поколения</h3><p>Продолжение фундаментальных исследований, подготовка молодых специалистов и новые научные задачи.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section id="discoveries">
+      <div class="container">
+        <div class="section-top reveal">
+          <div><div class="section-kicker">Идеи, изменившие технологии</div><h2>Научные<br><em>открытия</em></h2></div>
+          <p class="section-desc">Исследования черноголовских учёных охватывают химию, физику, материаловедение и смежные области. Их результаты помогают лучше понимать процессы и создавать новые технологии.</p>
+        </div>
+        <div class="discoveries">
+          <article class="discovery reveal"><div class="discovery-index">01</div><h3>Цепные реакции</h3><p>Исследования механизмов химических превращений и процессов, в которых активные частицы поддерживают развитие реакции.</p></article>
+          <article class="discovery reveal"><div class="discovery-index">02</div><h3>Горение и детонация</h3><p>Изучение быстрых химических процессов, распространения пламени и закономерностей высокоскоростных превращений.</p></article>
+          <article class="discovery reveal"><div class="discovery-index">03</div><h3>Самораспространяющийся высокотемпературный синтез</h3><p>Метод получения материалов, при котором реакция после инициирования распространяется по исходной смеси.</p></article>
+          <article class="discovery reveal"><div class="discovery-index">04</div><h3>Фотопластический эффект</h3><p>Исследования необычных свойств материалов и изменений их поведения под действием света.</p></article>
+          <article class="discovery reveal"><div class="discovery-index">05</div><h3>Одноэлектроника</h3><p>Изучение процессов переноса отдельных электронов и физических явлений в микро- и наноструктурах.</p></article>
+          <article class="discovery reveal"><div class="discovery-index">06</div><h3>Медицинская химия</h3><p>Разработка и исследование соединений, которые могут стать основой новых подходов в химии и медицине.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="institutes-section" id="institutes">
+      <div class="container">
+        <div class="section-top reveal">
+          <div><div class="section-kicker">Научная инфраструктура</div><h2>Институты<br><em>Черноголовки</em></h2></div>
+          <p class="section-desc">В городе работают институты Российской академии наук, каждый из которых развивает собственные направления фундаментальных и прикладных исследований.</p>
+        </div>
+        <div class="institute-grid">
+          <article class="institute reveal"><div class="institute-photo"><img src="images/ipcp.jif" alt="Институт проблем химической физики" loading="lazy" onerror="this.onerror=null;this.src='images/ipcp.JFIF'"></div><div class="institute-body"><div class="institute-code">ИПХФ РАН</div><h3>Институт проблем химической физики</h3><p>Исследования химических реакций, горения, взрывных процессов, кинетики и механизмов превращения веществ.</p></div></article>
+          <article class="institute reveal"><div class="institute-photo"><img src="images/issp.jif" alt="Институт физики твёрдого тела" loading="lazy" onerror="this.onerror=null;this.src='images/issp.JFIF'"></div><div class="institute-body"><div class="institute-code">ИФТТ РАН</div><h3>Институт физики твёрдого тела</h3><p>Физика конденсированного состояния, свойства материалов, тонкие структуры и электронные явления.</p></div></article>
+          <article class="institute reveal"><div class="institute-photo"><img src="images/isman.png" alt="Институт структурной макрокинетики и проблем материаловедения" loading="lazy"></div><div class="institute-body"><div class="institute-code">ИСМАН</div><h3>Институт структурной макрокинетики и проблем материаловедения</h3><p>Исследования процессов синтеза, формирования структуры и получения новых функциональных материалов.</p></div></article>
+          <article class="institute reveal"><div class="institute-photo"><img src="images/iptm.png" alt="Институт проблем технологии микроэлектроники" loading="lazy"></div><div class="institute-body"><div class="institute-code">ИПТМ РАН</div><h3>Институт проблем технологии микроэлектроники</h3><p>Физические и технологические основы микроэлектроники, тонкоплёночные структуры и современные материалы.</p></div></article>
+          <article class="institute reveal"><div class="institute-photo"><img src="images/ifac.png" alt="Институт физиологически активных веществ" loading="lazy"></div><div class="institute-body"><div class="institute-code">ИФАВ РАН</div><h3>Институт физиологически активных веществ</h3><p>Исследование биологически активных соединений, медицинской химии и веществ с потенциально полезными свойствами.</p></div></article>
+        </div>
+
+        <div class="lab-feature reveal">
+          <img src="images/lab.jif" alt="Работа в научной лаборатории" loading="lazy" onerror="this.onerror=null;this.src='images/lab.JFIF'">
+          <div class="lab-copy"><div class="section-kicker">Наука в действии</div><h3>От лабораторной идеи — к реальному результату</h3><p>За названиями институтов стоят исследовательские коллективы, лаборатории, эксперименты и годы последовательной работы. Здесь изучают фундаментальные закономерности и ищут способы применить полученные знания в технологиях, промышленности и медицине.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="impact">
+      <div class="container">
+        <div class="section-top reveal">
+          <div><div class="section-kicker">Наука вокруг нас</div><h2>Как исследования<br><em>меняют мир</em></h2></div>
+          <p class="section-desc">Фундаментальные результаты редко остаются только внутри лабораторий. Со временем они становятся частью технологий и решений, которыми пользуется общество.</p>
+        </div>
+        <div class="impact-grid">
+          <article class="impact reveal"><div class="impact-icon">✳</div><h3>Энергетика и двигатели</h3><p>Исследования горения и химической кинетики помогают глубже понимать процессы преобразования энергии.</p></article>
+          <article class="impact reveal"><div class="impact-icon">◇</div><h3>Безопасность</h3><p>Изучение быстрых реакций и детонации важно для оценки рисков и разработки безопасных технологий.</p></article>
+          <article class="impact reveal"><div class="impact-icon">⌁</div><h3>Новые материалы</h3><p>Работы в области материаловедения открывают возможности для создания материалов с заданными свойствами.</p></article>
+          <article class="impact reveal"><div class="impact-icon">⌘</div><h3>Электроника</h3><p>Физика твёрдого тела и микроэлектроника лежат в основе развития современных электронных устройств.</p></article>
+          <article class="impact reveal"><div class="impact-icon">＋</div><h3>Медицина</h3><p>Химические исследования помогают искать и изучать соединения, перспективные для медицинского применения.</p></article>
+          <article class="impact reveal"><div class="impact-icon">◎</div><h3>Атомная энергетика</h3><p>Фундаментальная физика и химия вносят вклад в развитие материалов и технологий энергетических систем.</p></article>
+          <article class="impact reveal"><div class="impact-icon">⌬</div><h3>Технологические процессы</h3><p>Понимание механизмов реакций позволяет совершенствовать методы получения веществ и материалов.</p></article>
+          <article class="impact reveal"><div class="impact-icon">↗</div><h3>Будущие открытия</h3><p>Новые поколения исследователей продолжают развивать научные направления и формировать новые вопросы.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="education-section" id="education">
+      <div class="container">
+        <div class="section-top reveal">
+          <div><div class="section-kicker">Знания с ранних лет</div><h2>Образование<br><em>и возможности</em></h2></div>
+          <p class="section-desc">Научная атмосфера города поддерживается образовательной средой: от школьного обучения до университетских программ и исследовательской подготовки.</p>
+        </div>
+        <div class="education-grid">
+          <article class="education-card reveal"><img src="images/school.jif" alt="Школьное образование" loading="lazy" onerror="this.onerror=null;this.src='images/school.JFIF'"><div><h3>Школьное образование</h3><p>Школы Черноголовки формируют базу для дальнейшего обучения и дают возможность знакомиться с естественными науками, исследовательским подходом и техническим творчеством.</p></div></article>
+          <article class="education-card reveal"><img src="images/msu.jif" alt="Московский государственный университет" loading="lazy" onerror="this.onerror=null;this.src='images/msu.JFIF'"><div><h3>Университетские связи</h3><p>В городе представлены образовательные возможности, связанные с филиалом МГУ и взаимодействием с ведущими университетами страны.</p></div></article>
+        </div>
+        <div class="education-list">
+          <article class="education-point reveal"><h3>Филиал МГУ</h3><p>Университетская образовательная среда и возможность продолжать обучение в научном городе.</p></article>
+          <article class="education-point reveal"><h3>Базовые кафедры</h3><p>Связь обучения с исследовательской практикой через сотрудничество с МФТИ и МГУ.</p></article>
+          <article class="education-point reveal"><h3>Аспирантура и Дом учёных</h3><p>Пространство для профессионального общения, научных встреч и подготовки новых исследователей.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section id="culture">
+      <div class="container culture">
+        <div class="reveal"><div class="section-kicker">Особый характер города</div><h2>Наука —<br><em>часть культуры</em></h2></div>
+        <div class="culture-panel reveal">
+          <h3>Город, где знания объединяют</h3>
+          <p>Научная жизнь Черноголовки не ограничивается институтами. Лекции, встречи, профессиональные дискуссии и общение учёных с жителями создают особую атмосферу открытости знаниям. Здесь научная тема может стать поводом для разговора в школе, университете, Доме учёных или просто среди соседей.</p>
+          <p>Именно сочетание исследований, образования, культурной жизни и природного окружения делает Черноголовку узнаваемым научным городом.</p>
+          <div class="culture-tags"><span>Исследования</span><span>Образование</span><span>Диалог</span><span>Научные традиции</span><span>Будущее</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="final-banner">
+      <div class="container final-inner reveal">
+        <div><div class="section-kicker">Продолжайте знакомство</div><h2>Откройте для себя <em>Черноголовку</em></h2></div>
+        <a class="btn btn-primary" href="index.html">На главную <span>↗</span></a>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-inner">
+      <a class="brand" href="index.html"><span class="brand-mark">Ч</span><span>ЧЕРНОГОЛОВКА</span></a>
+      <div class="footer-note">Город науки, природы и открытий</div>
+      <div class="footer-links"><a href="index.html">Главная</a><a href="education.html" aria-current="page">Наука</a><a href="history.html">История</a></div>
+    </div>
+  </footer>
+
+  <script>
+const header = document.getElementById('header');
+const menuButton = document.getElementById('menuButton');
+const topNav = document.getElementById('topNav');
+const backButton = document.getElementById('backButton');
+const forwardButton = document.getElementById('forwardButton');
+const hero = document.querySelector('.hero');
+const heroTitle = document.querySelector('.hero h1');
+
+/* ===== Плавное исчезновение шапки после прокрутки фото (как на главной) =====
+   Пока заголовок на экране — шапка видна полностью.
+   Когда заголовок ушёл вверх, прозрачность привязывается к нижнему краю
+   первого экрана: последние 180px прокрутки шапка плавно гаснет и исчезает
+   ровно в момент, когда фото полностью пролистано. */
+function updateHeader() {
+  if (!hero || !heroTitle) return;
+  const titleBottom = heroTitle.getBoundingClientRect().bottom;
+  const heroBottom = hero.getBoundingClientRect().bottom;
+  const fadeEnd = 180;
+  const opacity = titleBottom > 0 ? 1 : Math.max(0, Math.min(1, heroBottom / fadeEnd));
+  header.style.opacity = opacity;
+  header.style.pointerEvents = opacity <= 0.02 ? 'none' : 'auto';
+  header.style.visibility = opacity <= 0.02 ? 'hidden' : 'visible';
+}
+window.addEventListener('scroll', updateHeader, { passive: true });
+window.addEventListener('resize', updateHeader);
+updateHeader();
+
+/* ===== Мобильное меню ===== */
+function closeMenu() {
+  topNav.classList.remove('active');
+  menuButton.classList.remove('active');
+  menuButton.setAttribute('aria-expanded', 'false');
+}
+menuButton.addEventListener('click', () => {
+  const isOpen = topNav.classList.toggle('active');
+  menuButton.classList.toggle('active', isOpen);
+  menuButton.setAttribute('aria-expanded', String(isOpen));
+});
+topNav.querySelectorAll('a').forEach(link => link.addEventListener('click', closeMenu));
+document.addEventListener('click', e => {
+  if (!topNav.contains(e.target) && !menuButton.contains(e.target)) closeMenu();
+});
+document.addEventListener('keydown', e => { if (e.key === 'Escape') closeMenu(); });
+
+/* ===== Кнопки назад / вперёд ===== */
+backButton.addEventListener('click', () => window.history.back());
+forwardButton.addEventListener('click', () => window.history.forward());
+
+/* ===== Появление секций при прокрутке ===== */
+const observer = new IntersectionObserver(entries => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.classList.add('visible');
+      observer.unobserve(entry.target);
+    }
+  });
+}, { threshold: 0.12 });
+document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+  </script>
+</body>
+</html>

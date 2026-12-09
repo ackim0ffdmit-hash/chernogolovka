@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#06111d">
+  <meta name="description" content="Черноголовка — город науки и природы. Интерактивная карта, история, маршруты и интересные места.">
+  <title>Черноголовка — город науки и природы</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;500;600;700;800&family=Cormorant+Garamond:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+
+  <style>
+    /* Научный блок главной страницы — визуально продолжает общий стиль сайта */
+    .science-intro{max-width:1150px;margin:0 auto 22px;padding:clamp(28px,5vw,58px);display:grid;grid-template-columns:1.2fr .8fr;gap:45px;align-items:center;border:1px solid var(--line);border-radius:12px;background:linear-gradient(115deg,rgba(13,38,56,.96),rgba(8,24,39,.88));}
+    .science-intro-copy h3{margin:8px 0 18px;color:var(--text);font:500 clamp(35px,4.2vw,54px)/1.02 var(--font-title)}
+    .science-intro-copy h3 em{color:var(--teal);font-weight:400}
+    .science-intro-copy p{max-width:660px;margin-bottom:25px;color:var(--muted);font-size:13px;line-height:2}
+    .science-facts{display:grid;gap:0;border-left:1px solid var(--line)}
+    .science-fact{padding:14px 0 14px 28px;border-bottom:1px solid var(--line)}
+    .science-fact:last-child{border-bottom:0}
+    .science-fact strong{display:block;color:var(--teal);font:500 38px/1 var(--font-title)}
+    .science-fact span{display:block;margin-top:7px;color:var(--muted);font-size:10px;line-height:1.7}
+    .science-preview-grid{max-width:1150px;margin:0 auto;display:grid;grid-template-columns:repeat(4,1fr);gap:13px}
+    .science-preview-card{min-height:190px;padding:23px;border:1px solid var(--line);border-radius:10px;background:linear-gradient(145deg,rgba(13,34,53,.92),rgba(8,24,39,.9));transition:transform .3s,border-color .3s}
+    .science-preview-card:hover{transform:translateY(-5px);border-color:rgba(45,226,196,.5)}
+    .science-preview-card span,.science-more>span{color:var(--teal);font-size:8px;font-weight:800;letter-spacing:1.6px}
+    .science-preview-card h3{margin:22px 0 9px;color:var(--text);font:500 25px/1.1 var(--font-title)}
+    .science-preview-card p{margin:0;color:var(--muted);font-size:10px;line-height:1.8}
+    .science-more{max-width:1150px;margin:24px auto 0;padding-top:20px;display:flex;justify-content:space-between;align-items:center;gap:20px;border-top:1px solid var(--line)}
+    .science-more a{display:inline-flex;align-items:center;gap:24px;color:var(--teal);font-size:11px;font-weight:700}
+    .science-more a b{font-size:18px;font-weight:400}
+    @media(max-width:900px){.science-preview-grid{grid-template-columns:repeat(2,1fr)}.science-intro{gap:25px}}
+    @media(max-width:720px){.science-intro{grid-template-columns:1fr}.science-facts{border-left:0;border-top:1px solid var(--line)}.science-fact{padding:15px 0}.science-more{align-items:flex-start;flex-direction:column}}
+    @media(max-width:480px){.science-preview-grid{grid-template-columns:1fr}.science-preview-card{min-height:155px}}
+  </style>
+
+</head>
+<body>
+  <div class="ambient ambient-one" aria-hidden="true"></div>
+  <div class="ambient ambient-two" aria-hidden="true"></div>
+
+  <header class="header" id="header">
+    <a href="index.html" class="logo" aria-label="Черноголовка — главная страница">
+      <span class="logo-symbol" aria-hidden="true">
+        <svg viewBox="0 0 48 48" role="img">
+          <path class="mark-frame" d="M24 3.8 40.2 13v18.1L24 40.4 7.8 31.1V13L24 3.8Z" />
+          <path class="mark-orbit" d="M10.5 27.5c4.3-10.6 18.4-16.1 27.1-7.9" />
+          <path class="mark-leaf" d="M17.2 29.8c.2-7.2 5.2-12.1 13.8-13.2-.5 8.5-5.3 13.1-13.8 13.2Z" />
+          <path class="mark-vein" d="M17.8 29.3 27.9 19" />
+          <circle class="mark-star" cx="36.5" cy="11.5" r="2" />
+        </svg>
+      </span>
+      <span class="logo-text">ЧЕРНОГОЛОВКА<small>ГОРОД НАУКИ И ПРИРОДЫ</small></span>
+    </a>
+
+    <nav class="top-nav" id="topNav" aria-label="Основная навигация">
+      <a href="#home" class="nav-link" data-section="home">Главная</a>
+      <a href="map.html" class="nav-link" data-section="map-preview">Карта</a>
+      <a href="#routes" class="nav-link" data-section="routes">Маршруты</a>
+      <a href="#places" class="nav-link" data-section="places">Места</a>
+      <a href="history.html" class="nav-link" data-section="history">История</a>
+      <a href="education.html" class="nav-link" data-section="science">Наука</a>
+      <a href="#nature" class="nav-link" data-section="nature">Природа</a>
+      <a href="#reviews" class="nav-link" data-section="reviews">Отзывы</a>
+    </nav>
+
+    <div class="header-tools">
+      <button class="history-control" id="backButton" type="button" aria-label="Назад" title="Назад">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg>
+      </button>
+      <button class="history-control" id="forwardButton" type="button" aria-label="Вперёд" title="Вперёд">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>
+      </button>
+      <button class="menu-button" id="menuButton" type="button" aria-label="Открыть меню" aria-expanded="false" aria-controls="topNav">
+        <span></span><span></span>
+      </button>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" id="home">
+      <div class="hero-photo" aria-hidden="true"></div>
+      <div class="hero-shade" aria-hidden="true"></div>
+      <div class="hero-grid" aria-hidden="true"></div>
+      <div class="hero-content reveal">
+        <span class="eyebrow"><i></i> МОСКОВСКАЯ ОБЛАСТЬ · РОССИЯ</span>
+        <h1>Черно<span>головка</span></h1>
+        <p>Место, где открытия встречаются с природой</p>
+        <a href="map.html" class="hero-button"><span>Исследовать город</span><b>↗</b></a>
+      </div>
+      <div class="hero-bottom"><span>ГОРОД НАУКИ И ПРИРОДЫ</span><span>55°45′ С. Ш. · 38°22′ В. Д.</span></div>
+      <a href="#about" class="scroll-cue"><span>ЛИСТАЙТЕ ВНИЗ</span><i></i></a>
+      <div class="hero-index">01 <span>—</span> 08</div>
+    </section>
+
+    <section class="about section" id="about">
+      <div class="about-container">
+        <div class="about-heading reveal">
+          <span class="section-label">01 / ЗНАКОМСТВО С ГОРОДОМ</span>
+          <h2>Черноголовка —<br><em>больше, чем просто город</em></h2>
+          <div class="heading-rule"></div>
+          <span class="vertical-note">НАУКА · ИСТОРИЯ · ПРИРОДА</span>
+        </div>
+        <div class="about-text reveal">
+          <p>Среди зелёных лесов Подмосковья расположилась Черноголовка — небольшой, но удивительно самобытный город. Это место, в котором особая атмосфера спокойствия сочетается с энергией научных открытий, а привычный городской ритм соседствует с близостью к природе.</p>
+          <p>Черноголовка известна далеко за пределами Московской области благодаря своему научному наследию. Здесь сформировался один из интересных научных центров страны, где исследовательская деятельность стала неотъемлемой частью городской жизни.</p>
+          <p>Но знакомство с Черноголовкой не ограничивается научными институтами и образовательными учреждениями. Город привлекает тех, кто ценит прогулки среди деревьев, тихие улицы, водоёмы и возможность ненадолго отдалиться от суеты больших городов.</p>
+          <p>Здесь можно провести время на свежем воздухе, познакомиться с историей научного центра, открыть для себя интересные места и просто насладиться размеренной атмосферой небольшого подмосковного города.</p>
+          <p>Черноголовка — это сочетание науки, природы и городской истории. И, возможно, именно в этом сочетании заключается её особенное очарование.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="map-section section" id="map-preview">
+      <div class="section-heading reveal">
+        <span class="section-label">02 / ИССЛЕДУЙТЕ ГОРОД</span>
+        <h2>Черноголовка <em>на карте</em></h2>
+        <p>Изучайте город, находите интересные места и планируйте свои прогулки.</p>
+      </div>
+      <div class="map-preview reveal">
+        <a href="map.html" class="map-image-frame" aria-label="Открыть интерактивную карту Черноголовки">
+          <img src="images/chernogolovka-map.jpeg" alt="Карта Черноголовки" class="mini-map-image">
+          <span class="image-corner-label"><i></i> ИНТЕРАКТИВНАЯ КАРТА</span>
+          <span class="image-open">↗</span>
+        </a>
+        <div class="map-preview-info">
+          <span class="section-label">ВАШ ПУТЕВОДИТЕЛЬ</span>
+          <h3>Исследуйте<br><em>каждый уголок</em></h3>
+          <p>Хотите рассмотреть город подробнее? Перейдите к полной карте, чтобы изучать улицы, находить интересные места и планировать маршруты.</p>
+          <a href="map.html" class="text-link">Перейти на полную карту <span>↗</span></a>
+          <div class="map-meta"><span>01</span><i></i><span>КАРТА ГОРОДА</span></div>
+        </div>
+      </div>
+    </section>
+
+<!-- ===================== 03 / МАРШРУТЫ ===================== -->
+<section class="routes-section section" id="routes">
+  <div class="section-heading reveal">
+    <span class="section-label">03 / ПУТЕШЕСТВУЙТЕ</span>
+    <h2>Маршруты <em>по Черноголовке</em></h2>
+    <p>Три готовых сценария прогулки — по местам из раздела «Интересные места». Выберите маршрут: схема оживёт, а точки выстроятся в путь.</p>
+  </div>
+
+  <div class="rt-tabs reveal" id="rtTabs" role="tablist" aria-label="Маршруты по Черноголовке"></div>
+
+  <div class="rt-panel reveal" id="rtPanel" role="tabpanel">
+    <div class="rt-map-col">
+      <div class="rt-map" id="rtMap">
+        <svg viewBox="0 0 460 620" role="img" aria-label="Схема маршрута по Черноголовке">
+          <defs>
+            <linearGradient id="rtWater" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0" stop-color="#1d6389"/><stop offset="1" stop-color="#123c5c"/>
+            </linearGradient>
+            <linearGradient id="rtForest" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#123a2e"/><stop offset="1" stop-color="#0c2620"/>
+            </linearGradient>
+            <radialGradient id="rtVign" cx="50%" cy="45%" r="72%">
+              <stop offset="58%" stop-color="#050f1a" stop-opacity="0"/><stop offset="100%" stop-color="#050f1a" stop-opacity=".85"/>
+            </radialGradient>
+          </defs>
+
+          <rect width="460" height="620" fill="#08161f"/>
+          <path d="M46 0V620M92 0V620M138 0V620M184 0V620M230 0V620M276 0V620M322 0V620M368 0V620M414 0V620M0 46H460M0 92H460M0 138H460M0 184H460M0 230H460M0 276H460M0 322H460M0 368H460M0 414H460M0 460H460M0 506H460M0 552H460M0 598H460"
+                stroke="#102636" stroke-width="1" opacity=".7"/>
+
+          <g fill="url(#rtForest)" opacity=".9">
+            <path d="M0 148C58 128 108 168 116 238C124 318 94 398 102 468C108 538 68 600 0 612Z"/>
+            <path d="M58 520C138 494 228 504 278 540C318 570 300 620 240 620L58 620Z"/>
+            <path d="M232 100C310 82 384 122 460 104L460 268C398 288 322 262 254 272C214 278 222 200 232 100Z"/>
+            <path d="M108 168C158 156 190 188 184 230C178 272 140 282 114 260C94 244 88 188 108 168Z"/>
+          </g>
+
+          <path d="M92 148C120 218 108 278 132 338C152 390 128 438 158 484C186 526 232 550 268 600"
+                fill="none" stroke="#164a6b" stroke-width="5" stroke-linecap="round" opacity=".8"/>
+
+          <path d="M232 34C268 22 312 34 326 62C338 88 322 116 292 124C258 132 232 116 226 88C222 66 220 44 232 34Z" fill="url(#rtWater)"/>
+          <ellipse cx="163" cy="476" rx="17" ry="13" fill="url(#rtWater)"/>
+          <text x="276" y="140" text-anchor="middle" font-family="Manrope,sans-serif" font-size="8.5" fill="#4a7f9e" letter-spacing=".6">Северное озеро</text>
+          <text x="163" y="502" text-anchor="middle" font-family="Manrope,sans-serif" font-size="8.5" fill="#4a7f9e" letter-spacing=".6">Южное озеро</text>
+
+          <g stroke="#15334a" stroke-width="6" fill="none" stroke-linecap="round" opacity=".95">
+            <path d="M140 170C146 260 148 360 152 470"/>
+            <path d="M58 340H192"/>
+            <path d="M184 268C196 300 200 330 196 360"/>
+            <path d="M196 176C260 160 330 150 392 146"/>
+            <path d="M130 540C180 520 220 500 218 482"/>
+          </g>
+
+          <g fill="#0e2434" stroke="#17334a" stroke-width="1">
+            <rect x="52" y="292" width="46" height="34" rx="4"/><rect x="104" y="292" width="40" height="30" rx="4"/>
+            <rect x="52" y="336" width="34" height="42" rx="4"/><rect x="94" y="332" width="52" height="36" rx="4"/>
+            <rect x="56" y="388" width="44" height="30" rx="4"/><rect x="108" y="380" width="46" height="40" rx="4"/>
+            <rect x="60" y="428" width="52" height="26" rx="4"/><rect x="120" y="430" width="40" height="30" rx="4"/>
+            <rect x="152" y="300" width="44" height="28" rx="4"/><rect x="160" y="336" width="36" height="26" rx="4"/>
+          </g>
+
+          <rect width="460" height="620" fill="url(#rtVign)" pointer-events="none"/>
+          <g id="rtLayer"></g>
+        </svg>
+
+        <div class="rt-tip" id="rtTip" hidden></div>
+        <span class="rt-map-cap"><i></i> СХЕМА МАРШРУТА</span>
+        <span class="rt-compass" aria-hidden="true">С</span>
+        <span class="rt-scale" aria-hidden="true"><i></i>500 м</span>
+      </div>
+      <div class="rt-legend" id="rtLegend"></div>
+    </div>
+
+    <div class="rt-info">
+      <div class="rt-head">
+        <span class="rt-kicker" id="rtKicker"></span>
+        <h3 id="rtTitle"></h3>
+        <p id="rtLead"></p>
+      </div>
+      <div class="rt-stats" id="rtStats"></div>
+      <div class="rt-advice">
+        <i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a6 6 0 0 0-3.5 10.9V17h7v-3.1A6 6 0 0 0 12 3z"/><path d="M10 20h4"/></svg></i>
+        <p id="rtAdvice"></p>
+      </div>
+      <ol class="rt-stops" id="rtStops"></ol>
+      <a class="hero-button rt-cta" href="map.html"><span>Открыть точки на карте</span><b>↗</b></a>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== 04 / ИНТЕРЕСНЫЕ МЕСТА (в стиле отзывов) ===================== -->
+<section class="places-full section" id="places" aria-label="Интересные места Черноголовки">
+  <span class="section-label">04 / ИНТЕРЕСНЫЕ МЕСТА</span>
+  <div class="section-heading">
+    <h2>Что посмотреть <em>в городе</em></h2>
+    <p>Все места с интерактивной карты — с кратким описанием и оценкой. Листайте страницы или выбирайте категорию.</p>
+  </div>
+
+  <div class="places-summary">
+    <div class="places-score">
+      <b id="plAvg">4,5</b>
+      <div class="places-score-side">
+        <span class="stars" id="plAvgStars" aria-hidden="true"></span>
+        <span id="plCount">места города</span>
+      </div>
+    </div>
+    <div class="places-filters" id="plFilters" role="group" aria-label="Фильтр мест по категории"></div>
+  </div>
+
+  <div class="places-carousel">
+    <div class="places-viewport" id="plViewport">
+      <div class="places-grid" id="plGrid"></div>
+    </div>
+    <div class="places-nav">
+      <button class="places-arrow" id="plPrev" type="button" aria-label="Предыдущая страница мест">
+        <svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg>
+      </button>
+      <div class="places-progress" aria-hidden="true"><i id="plBar"></i></div>
+      <span class="places-counter" id="plCounter" aria-live="polite">1 / 8</span>
+      <button class="places-arrow" id="plNext" type="button" aria-label="Следующая страница мест">
+        <svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg>
+      </button>
+    </div>
+  </div>
+
+  <div class="places-more">
+    <a href="map.html" class="text-link">Открыть все места на карте <span>↗</span></a>
+  </div>
+</section>
+
+    <section class="history-promo section" id="history">
+      <div class="history-art reveal" aria-hidden="true">
+        <span class="history-art-emblem">
+          <svg viewBox="0 0 48 48" role="presentation">
+            <path class="mark-frame" d="M24 3.8 40.2 13v18.1L24 40.4 7.8 31.1V13L24 3.8Z" />
+            <path class="mark-orbit" d="M10.5 27.5c4.3-10.6 18.4-16.1 27.1-7.9" />
+            <path class="mark-leaf" d="M17.2 29.8c.2-7.2 5.2-12.1 13.8-13.2-.5 8.5-5.3 13.1-13.8 13.2Z" />
+            <path class="mark-vein" d="M17.8 29.3 27.9 19" />
+            <circle class="mark-star" cx="36.5" cy="11.5" r="2" />
+          </svg>
+        </span>
+        <span class="history-art-date">НАУКОГРАД · МОСКОВСКАЯ ОБЛАСТЬ</span>
+        <span class="history-art-orbit"></span>
+      </div>
+      <div class="history-promo-content reveal"><span class="section-label">05 / ПРОШЛОЕ И НАСТОЯЩЕЕ</span><h2>У каждого города<br>есть своя <em>история</em></h2><p>Узнайте, как небольшой населённый пункт превратился в известный научный центр. От первых упоминаний до современного наукограда.</p><a href="history.html" class="hero-button"><span>Открыть историю</span><b>↗</b></a></div>
+    </section>
+
+    <section class="science-section section" id="science">
+      <div class="section-heading reveal">
+        <span class="section-label">06 / НАУЧНЫЙ ЦЕНТР</span>
+        <h2>Черноголовка — <em>город науки</em></h2>
+        <p>Научные институты, фундаментальные исследования и образовательная среда — не отдельная часть жизни Черноголовки, а основа её характера. Именно вокруг научного центра формировался современный город.</p>
+      </div>
+
+      <div class="science-intro reveal">
+        <div class="science-intro-copy">
+          <span class="section-label">НАУЧНОЕ НАСЛЕДИЕ С 1956 ГОДА</span>
+          <h3>Здесь исследуют<br><em>то, из чего состоит мир</em></h3>
+          <p>В Черноголовке работают исследовательские коллективы, изучающие химические реакции, физику твёрдого тела, новые материалы, микроэлектронику и физиологически активные вещества. Результаты фундаментальных исследований со временем находят отражение в технологиях, промышленности, энергетике и медицине.</p>
+          <a href="education.html" class="hero-button"><span>Перейти к науке и образованию</span><b>↗</b></a>
+        </div>
+        <div class="science-facts" aria-label="Научная Черноголовка в цифрах">
+          <div class="science-fact"><strong>1956</strong><span>начало формирования научного центра</span></div>
+          <div class="science-fact"><strong>5</strong><span>институтов РАН в научной среде города</span></div>
+          <div class="science-fact"><strong>∞</strong><span>вопросов, на которые ищут ответы исследователи</span></div>
+        </div>
+      </div>
+
+      <div class="science-preview-grid">
+        <article class="science-preview-card reveal"><span>01 / ХИМИЯ</span><h3>Химическая физика</h3><p>Кинетика реакций, горение, детонация и механизмы превращения веществ.</p></article>
+        <article class="science-preview-card reveal"><span>02 / ФИЗИКА</span><h3>Физика материалов</h3><p>Свойства твёрдых тел, электронные явления и физика микро- и наноструктур.</p></article>
+        <article class="science-preview-card reveal"><span>03 / МАТЕРИАЛЫ</span><h3>Новые технологии</h3><p>Синтез, структура и создание материалов с заданными функциональными свойствами.</p></article>
+        <article class="science-preview-card reveal"><span>04 / ОБРАЗОВАНИЕ</span><h3>Путь в исследование</h3><p>Школы, университетские программы, базовые кафедры и подготовка молодых учёных.</p></article>
+      </div>
+      <div class="science-more reveal"><span>ОТ ИСТОРИИ НАУКОГРАДА ДО РАБОТЫ ИНСТИТУТОВ</span><a href="education.html">Открыть подробный раздел о науке <b>↗</b></a></div>
+    </section>
+
+<section class="nature-section section" id="nature">
+  <div class="nature-wrap">
+    <div class="nature-info reveal">
+      <span class="section-label">07 / ПРИРОДА ВОКРУГ</span>
+      <h2>Зелёная <em>Черноголовка</em></h2>
+      <p>Хвойные и смешанные леса, тихие озёра и извилистая река — природа здесь не фон городской жизни, а её неотъемлемая часть. Откройте природную сторону наукограда.</p>
+      <ul class="nature-features">
+        <li>
+          <i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l5 7h-3l4 6H6l4-6H7z"/><path d="M12 16v5"/></svg></i>
+          <div><b>Леса и тропы</b><span>Сосновые боры, лыжни и тихие прогулки</span></div>
+        </li>
+        <li>
+          <i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10c2-2 4-2 6 0s4 2 6 0 4-2 6 0"/><path d="M3 16c2-2 4-2 6 0s4 2 6 0 4-2 6 0"/></svg></i>
+          <div><b>Северное и Южное озёра</b><span>Купание, рыбалка и закаты у воды</span></div>
+        </li>
+        <li>
+          <i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3c6 3 1 6 7 9s6 5 5 9"/><circle cx="18" cy="6" r="1.6"/></svg></i>
+          <div><b>Река Черноголовка</b><span>Извилистая река и прибрежные заросли</span></div>
+        </li>
+      </ul>
+      <a href="nature.html" class="hero-button"><span>Открыть раздел о природе</span><b>↗</b></a>
+    </div>
+    <a href="nature.html" class="nature-photo reveal" aria-label="Открыть раздел о природе Черноголовки">
+      <img src="images/nature.jpg" alt="Лес и озеро в окрестностях Черноголовки"
+           onerror="if(this.dataset.fb){this.onerror=null;this.src='images/lake-shore.JFIF';}else{this.dataset.fb='1';this.src='images/hero-forest.png';}">
+      <span class="image-corner-label"><i></i> ПРИРОДА НАУКОГРАДА</span>
+      <span class="nature-photo-note">Северное озеро · Южное озеро · река Черноголовка</span>
+      <span class="image-open">↗</span>
+    </a>
+  </div>
+</section>
+
+  <!-- ===================== ОТЗЫВЫ О ГОРОДЕ (50 отзывов) ===================== -->
+<section class="reviews-full section" id="reviewsAll" aria-label="Отзывы о Черноголовке">
+  <span class="section-label">08 / ОТЗЫВЫ О ГОРОДЕ</span>
+  <div class="section-heading">
+    <h2>Что говорят о <em>Черноголовке</em></h2>
+    <p>Пятьдесят отзывов жителей и гостей города — о природе, науке, быте и настроении. Листайте страницы или выбирайте оценку.</p>
+  </div>
+
+  <div class="reviews-summary">
+    <div class="reviews-score">
+      <b id="revAvg">4,0</b>
+      <div class="reviews-score-side">
+        <span class="stars" id="revAvgStars" aria-hidden="true"></span>
+        <span id="revCount">50 отзывов</span>
+      </div>
+    </div>
+    <div class="reviews-filters" id="revFilters" role="group" aria-label="Фильтр отзывов по оценке"></div>
+  </div>
+
+  <div class="reviews-carousel">
+    <div class="reviews-viewport" id="revViewport">
+      <div class="reviews-grid" id="revGrid"></div>
+    </div>
+    <div class="reviews-nav">
+      <button class="reviews-arrow" id="revPrev" type="button" aria-label="Предыдущая страница отзывов">
+        <svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg>
+      </button>
+      <div class="reviews-progress" aria-hidden="true"><i id="revBar"></i></div>
+      <span class="reviews-counter" id="revCounter" aria-live="polite">1 / 17</span>
+      <button class="reviews-arrow" id="revNext" type="button" aria-label="Следующая страница отзывов">
+        <svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg>
+      </button>
+    </div>
+  </div>
+</section>
+
+  <footer class="footer">
+    <a href="index.html" class="footer-brand">ЧЕРНОГОЛОВКА</a>
+    <p>Город науки, природы и новых открытий.</p>
+    <nav class="footer-nav" aria-label="Навигация в подвале"><a href="index.html">Главная</a><a href="map.html">Карта</a><a href="history.html">История</a></nav>
+    <span class="copyright">© 2026 · ПУТЕВОДИТЕЛЬ ПО ЧЕРНОГОЛОВКЕ</span>
+  </footer>
+
+  <button class="to-top" id="toTop" type="button" aria-label="Наверх">↑</button>
+  <script src="script.js"></script>
+</body>
+</html>
